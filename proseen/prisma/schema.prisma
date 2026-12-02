@@ -1,0 +1,16 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+enum UserRole { B2B B2C }
+enum TryOnModel { FASHN FLUX }
+enum BodyShape { HOURGLASS PEAR APPLE RECTANGLE INVERTED_TRIANGLE OTHER }
+enum FitPreference { TIGHT REGULAR LOOSE }
+model User { id String @id @default(cuid()) phone String? @unique email String? @unique role UserRole @default(B2C) credits Int @default(0) createdAt DateTime @default(now()) otps OTP[] transactions CreditTransaction[] jobs TryOnJob[] sizeProfile SizeProfile? wardrobe WardrobeItem[] tryOnHistory TryOnHistory[] comparisons StyleComparison[] alerts PriceAlert[] }
+model OTP { id String @id @default(cuid()) phone String code String expiresAt DateTime used Boolean @default(false) createdAt DateTime @default(now()) }
+model CreditTransaction { id String @id @default(cuid()) userId String amount Int type String description String createdAt DateTime @default(now()) user User @relation(fields:[userId], references:[id], onDelete:Cascade) }
+model TryOnJob { id String @id @default(cuid()) userId String personImageUrl String garmentImageUrl String resultUrl String? model TryOnModel creditCost Int cacheKey String? createdAt DateTime @default(now()) user User @relation(fields:[userId], references:[id], onDelete:Cascade) }
+model SizeProfile { id String @id @default(cuid()) userId String @unique height Float? weight Float? chest Float? waist Float? hips Float? shoulderWidth Float? inseam Float? shoeSize Float? fitPreference FitPreference? bodyShape BodyShape? skinTone String? notes String? user User @relation(fields:[userId], references:[id], onDelete:Cascade) }
+model TryOnHistory { id String @id @default(cuid()) userId String garmentRef String imageUrl String createdAt DateTime @default(now()) user User @relation(fields:[userId], references:[id], onDelete:Cascade) }
+model WardrobeItem { id String @id @default(cuid()) userId String imageUrl String category String brand String? size String? color String? tags String[] createdAt DateTime @default(now()) user User @relation(fields:[userId], references:[id], onDelete:Cascade) comparisonsA StyleComparison[] @relation("itemA") comparisonsB StyleComparison[] @relation("itemB") }
+model StyleComparison { id String @id @default(cuid()) userId String itemAId String itemBId String winner String createdAt DateTime @default(now()) user User @relation(fields:[userId], references:[id], onDelete:Cascade) itemA WardrobeItem @relation("itemA", fields:[itemAId], references:[id], onDelete:Cascade) itemB WardrobeItem @relation("itemB", fields:[itemBId], references:[id], onDelete:Cascade) }
+model PriceAlert { id String @id @default(cuid()) userId String productUrl String productName String targetPrice Float currentPrice Float inStock Boolean @default(true) notified Boolean @default(false) createdAt DateTime @default(now()) user User @relation(fields:[userId], references:[id], onDelete:Cascade) }
+model Product { id String @id @default(cuid()) name String brand String imageUrl String price Float stockStatus String longevityScore Float hasPocket Boolean returnRisk Float schema Json }

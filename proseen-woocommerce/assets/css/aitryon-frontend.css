@@ -1,0 +1,16 @@
+ .ProSeen TryOn-open { margin-inline-start: .5em; }
+.ProSeen TryOn-modal[aria-hidden="true"] { display: none; }
+.ProSeen TryOn-modal { position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center; padding: 1rem; direction: inherit; }
+.ProSeen TryOn-modal__backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .65); }
+.ProSeen TryOn-modal__box { position: relative; z-index: 1; width: min(100%, 560px); max-height: 90vh; overflow: auto; padding: 2rem; background: #fff; color: #222; border-radius: 8px; box-shadow: 0 12px 40px rgba(0, 0, 0, .25); text-align: start; }
+.ProSeen TryOn-modal__close { position: absolute; inset-inline-end: .75rem; top: .5rem; border: 0; background: transparent; font-size: 2rem; line-height: 1; cursor: pointer; color: inherit; }
+.ProSeen TryOn-form { display: grid; gap: 1rem; margin-top: 1rem; }
+.ProSeen TryOn-form input[type="file"] { max-width: 100%; }
+.ProSeen TryOn-submit { justify-self: start; }
+.ProSeen TryOn-loading { margin-top: 1rem; }
+.ProSeen TryOn-spinner { display: inline-block; width: 1em; height: 1em; margin-inline-end: .4em; vertical-align: -.15em; border: 2px solid #ccc; border-top-color: #333; border-radius: 50%; animation: ProSeen TryOn-spin .7s linear infinite; }
+.ProSeen TryOn-result { margin-top: 1.25rem; text-align: center; }
+.ProSeen TryOn-result__image { display: block; max-width: 100%; max-height: 60vh; margin-inline: auto; height: auto; }
+.ProSeen TryOn-error { color: #b32d2e; margin-top: 1rem; }
+@keyframes ProSeen TryOn-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ProSeen TryOn-spinner { animation-duration: 1.5s; } }
