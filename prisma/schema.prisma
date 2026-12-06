@@ -43,12 +43,14 @@ model User {
   alerts PriceAlert[]
 }
 model OTP {
-  id String @id @default(cuid())
-  phone String
-  code String
+ id        String   @id @default(cuid())
+  phone     String
+  code      String
   expiresAt DateTime
-  used Boolean @default(false)
+  used      Boolean  @default(false)
   createdAt DateTime @default(now())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
 }
 model CreditTransaction {
   id String @id @default(cuid())
