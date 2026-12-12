@@ -1,5 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap');
-@tailwind base; @tailwind components; @tailwind utilities;
-:root{--bg:oklch(97.5% .008 85);--surface:oklch(99% .005 85);--raised:oklch(100% 0 0);--border:oklch(90% .014 75);--text:oklch(22% .01 260);--muted:oklch(53% .018 255);--accent:oklch(55% .09 60);--accent-soft:oklch(93% .035 75);--accent-pale:oklch(97% .018 75)}
-@layer base{*{@apply border-border}html{direction:rtl}body{background:var(--bg);color:var(--text);font-family:Vazirmatn,Inter,sans-serif;line-height:1.7}button,input,select,textarea{font:inherit}button,a,input,select,textarea{transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease} :focus-visible{outline:3px solid color-mix(in oklch,var(--accent),transparent 38%);outline-offset:3px}h1,h2,h3{line-height:1.35} .luxury-card{background:var(--surface);border:1px solid var(--border);box-shadow:0 8px 28px oklch(35% .02 70 / .045)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+import type { Config } from 'tailwindcss'
+
+const config: Config = {
+  content: [
+    './src/**/*.{ts,tsx}',
+    './app/**/*.{ts,tsx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        bg:           'var(--bg)',
+        surface:      'var(--surface)',
+        raised:       'var(--raised)',
+        border:       'var(--border)',
+        text:         'var(--text)',
+        muted:        'var(--muted)',
+        accent:       'var(--accent)',
+        'accent-soft': 'var(--accent-soft)',
+        'accent-pale': 'var(--accent-pale)',
+      },
+      fontFamily: {
+        sans: ['Vazirmatn', 'Inter', 'sans-serif'],
+        display: ['Playfair Display', 'serif'],
+      },
+    },
+  },
+  plugins: [],
+}
+
+export default config
