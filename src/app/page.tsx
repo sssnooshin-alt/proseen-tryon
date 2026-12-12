@@ -24,7 +24,7 @@ export default function Home() {
       </nav>
 
       <section className="relative mx-auto max-w-7xl px-6 pb-24 pt-16 text-center">
-        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[560px] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_top,oklch(var(--color-accent-100)/.7),transparent_65%)] blur-3xl" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[560px] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_top,oklch(93%_0.038_72_/_0.7),transparent_65%)] blur-3xl" />
         <p className="mb-5 font-semibold text-accent-600">آینده‌ی خرید لباس اینجاست</p>
         <h1 className="mx-auto max-w-4xl text-5xl font-semibold leading-[1.25] tracking-tight text-neutral-900 sm:text-7xl">
           استایل خودت را
